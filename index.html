@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{if(!matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1114'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='40' fill='%23FFFFFF' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<title>FIRNESS – Névé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Arimo:wght@400&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0F1114 !important;color:#F4F5F6}
+:root{
+  --bg:#0F1114;
+  --text:#F4F5F6;
+  --white:#FFFFFF;
+  --text-84:rgba(244,245,246,0.84);
+  --text-88:rgba(244,245,246,0.88);
+  --text-74:rgba(244,245,246,0.74);
+  --text-72:rgba(244,245,246,0.72);
+  --line-dark:rgba(244,245,246,0.10);
+  --panel:#E4E5E7;
+  --panel-ink:#16181B;
+  --spec:#5B5E63;
+  --media-bg:#FFFFFF;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+  --ease-quint:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:#F4F5F6}a:hover{color:#FFFFFF}
+.fness{position:relative;background:#0F1114;color:#F4F5F6;font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* HEADER */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:12px max(20px,4vw);transition:transform .55s var(--ease-out),opacity .4s ease}
+.top.away{transform:translateY(-110%);opacity:0;pointer-events:none}
+.nav{display:flex;align-items:center;gap:2px}
+.nav-l{grid-column:1;justify-self:start}
+.nav-r{grid-column:3;justify-self:end}
+.brand{grid-column:2;display:flex;align-items:center;justify-content:center;min-height:44px;font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:26px;font-weight:400;color:#FFFFFF;text-decoration:none}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:400;color:#FFFFFF;text-decoration:none}
+.nav a.shop{margin-left:10px;padding:0 20px;border:1px solid #FFFFFF;border-radius:2px;transition:background .2s ease}
+.nav a.shop:hover{background:rgba(244,245,246,0.14)}
+:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+
+/* FILM */
+html{scroll-behavior:smooth}
+@-moz-document url-prefix(){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.chapter,.endsig,.top{transition:none}.item:hover .media img{transform:none}}
+.scroll{position:relative}
+.mark{position:absolute;left:0;width:1px;height:1px}
+.stage{position:sticky;top:0;width:100%;overflow:hidden;background:#0F1114}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;background:#0F1114;opacity:0}
+.stage video.show{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(10,12,15,0.62) 0%,rgba(10,12,15,0.18) 34%,rgba(10,12,15,0) 52%),
+             linear-gradient(90deg,rgba(10,12,15,0.38) 0%,rgba(10,12,15,0) 42%)}
+
+.chapter{position:absolute;left:max(24px,5vw);bottom:15%;max-width:470px;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .9s var(--ease-out);pointer-events:none}
+.chapter.right{left:auto;right:max(24px,5vw)}
+.chapter.on{opacity:1;transform:none}
+.chapter h2{margin:0;font-weight:300;font-size:clamp(40px,5vw,78px);line-height:1.02;letter-spacing:-0.01em;text-wrap:balance}
+.chapter p{margin:16px 0 0;max-width:360px;font-size:15px;line-height:1.6;color:rgba(244,245,246,0.84);text-wrap:pretty}
+.hero h1{margin:0;font-weight:300;font-size:clamp(64px,9vw,132px);line-height:0.9;letter-spacing:-0.02em}
+.hero .sub{margin:16px 0 0;font-weight:600;font-size:21px;line-height:1.3;color:#FFFFFF}
+.hero .body{margin:14px 0 0;max-width:340px;font-size:14px;line-height:1.55;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
+.meter{position:absolute;right:max(24px,5vw);top:90px;display:flex;align-items:baseline;gap:12px;font-size:13px;font-weight:500;color:#FFFFFF;mix-blend-mode:difference;font-variant-numeric:tabular-nums;pointer-events:none}
+.meter strong{font-size:20px;font-weight:400}
+
+.endsig{position:absolute;right:max(24px,5vw);bottom:15%;text-align:right;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s var(--ease-out);pointer-events:none}
+.endsig.on{opacity:1;transform:none;pointer-events:auto}
+.endsig .mk{margin:0;font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-weight:400;font-size:clamp(44px,5.4vw,84px);line-height:1}
+.endsig .tag{margin:6px 0 0;font-weight:300;font-size:22px;color:rgba(244,245,246,0.88)}
+.endsig .ref{margin:20px 0 0;font-size:13px;font-weight:500;color:rgba(244,245,246,0.74)}
+.endsig a{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(244,245,246,0.5)}
+
+/* CATALOGUE */
+.line{background:#E4E5E7}
+.panel{min-height:100vh;padding:96px max(20px,4vw) 72px;color:#16181B}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.panel-head h2,.panel-head span{margin:0;font-weight:400;font-size:clamp(22px,2.4vw,31px);letter-spacing:-0.005em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(56px,9vw,130px)}
+.item h3{margin:0;font-size:14px;font-weight:500;line-height:1.35}
+.item .spec{margin:3px 0 0;font-size:14px;line-height:1.35;color:#5B5E63}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:4px 0 6px}
+.item .price{font-size:14px}
+.add{min-height:44px;padding:0 2px;border:0;background:none;color:#16181B;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.add:hover{color:#000000}
+.add.in{text-decoration:none;font-weight:600}
+.media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#FFFFFF}
+.media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out),opacity .5s ease}
+.item:hover .media img{transform:scale(1.04)}
+.item:hover .media .scene,.item:focus-within .media .scene{opacity:0}
+.line :focus-visible{outline-color:#16181B}
+
+/* FOOTER */
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:34px max(24px,5vw);border-top:1px solid rgba(244,245,246,0.10);background:#0F1114;font-size:13px;color:rgba(244,245,246,0.72)}
+.foot .mk{font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:20px;font-weight:400;color:#F4F5F6}
+.foot a{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:14px}
+
+/* ENTRANCE */
+.anim .stage video{opacity:0;transition:opacity .9s var(--ease-expo)}
+.anim .top{opacity:0;transition:opacity .6s var(--ease-quint)}
+.anim .hero h1{overflow:hidden;padding-bottom:0.06em}
+.anim .hero h1 .h1-in{display:inline-block;transform:translateY(115%);transition:transform .9s var(--ease-expo)}
+.anim .hero .sub,.anim .hero .body{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-quint),transform .7s var(--ease-quint)}
+.anim .meter{opacity:0;transition:opacity .6s var(--ease-quint)}
+.anim .stage video{opacity:0;transition:opacity .9s var(--ease-expo)}
+.anim.play .stage video{opacity:1}
+.anim.play .top{opacity:1}
+.anim.play .hero h1 .h1-in{transform:none}
+.anim.play .hero .sub{opacity:1;transform:none}
+.anim.play .hero .body{opacity:1;transform:none}
+.anim.play .meter{opacity:1}
+
+/* RESPONSIVE */
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .nav-l,.nav a.sec{display:none}
+  .brand{font-size:23px}
+  .chapter,.chapter.right{left:20px;right:20px;bottom:104px;max-width:none}
+  .chapter h2{font-size:clamp(32px,9vw,46px)}
+  .chapter p{font-size:14px}
+  .hero h1{font-size:clamp(56px,17vw,84px)}
+  .hero .body{display:none}
+  .meter{right:20px;top:78px}
+  .endsig{left:20px;right:20px;bottom:96px}
+  .shade{background:linear-gradient(0deg,rgba(10,12,15,0.82) 0%,rgba(10,12,15,0.25) 46%,rgba(10,12,15,0) 68%)}
+}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body style="background:#0F1114;color:#F4F5F6">
+<div class="fness">
+
+  <header class="top" id="siteHeader">
+    <nav class="nav nav-l" aria-label="The story">
+      <a href="#fall">The fall</a>
+      <a href="#below">The depth</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="FIRNESS, back to the top">FIRNESS</a>
+    <nav class="nav nav-r" aria-label="The watches">
+      <a class="sec" href="#line">The line</a>
+      <a class="shop" href="#line">Shop</a>
+    </nav>
+  </header>
+
+  <section class="scroll" id="film">
+    <div id="top"   class="mark" style="top:0"></div>
+    <div id="fall"  class="mark"></div>
+    <div id="below" class="mark"></div>
+
+    <div class="stage" id="stage">
+      <video class="v1 show" poster="https://media.kolpusites.com/firness/firness-video-poster-mountain-valley.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="v2" muted playsinline preload="auto" aria-hidden="true"></video>
+      <p class="sr-only">A short film: the FIRNESS watch falls through a snowy mountain valley, turns a full circle, breaks through a frozen river and comes to rest in a block of ice under water.</p>
+      <div class="shade"></div>
+
+      <div class="chapter hero on" data-ch="c1">
+        <h1><span class="h1-in">Firness</span></h1>
+        <p class="sub">Born at altitude.</p>
+        <p class="body">Some watches are made for the desk. This one was drawn in the mountains, where steel turns cold to the touch and a second feels longer. A grey stone dial in the colour of the peaks. A case polished like a frozen river. Nothing it does not need.</p>
+      </div>
+      <div class="chapter right" data-ch="c2">
+        <h2>Turn it over.</h2>
+        <p>Steel on every side, finished by hand. It looks as good from the edge and the back as it does from the dial.</p>
+      </div>
+      <div class="chapter" data-ch="c3">
+        <h2>Then the river gives way.</h2>
+        <p>Black ice, a hand thick, and a watch that keeps on running.</p>
+      </div>
+      <div class="chapter" data-ch="c4">
+        <h2>Kept by the cold.</h2>
+        <p>Water resistant to 100 metres. Under the ice it keeps the same quiet time.</p>
+      </div>
+
+      <div class="meter" aria-hidden="true"><span class="m-label">Altitude</span><strong class="m-val">2,140 m</strong></div>
+
+      <div class="endsig">
+        <p class="mk">FIRNESS</p>
+        <p class="tag">l’heure des glaciers</p>
+        <p class="ref">Névé · Ref. FN 38/001</p>
+        <a href="#line"><span>See the collection</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="line" id="line" aria-labelledby="line-title">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="line-title">The FIRNESS line</h2>
+        <span>6 pieces</span>
+      </div>
+      <div class="grid">
+
+        <article class="item">
+          <h3>Névé Automatic</h3>
+          <p class="spec">38 mm, Steel, grey stone dial</p>
+          <div class="row"><span class="price">€1,450</span><button class="add" type="button" aria-pressed="false">Add to bag</button></div>
+          <div class="media">
+            <img class="pack"  src="https://media.kolpusites.com/firness/firness-neve-automatic-white.webp" alt="FIRNESS Névé with a steel case, grey stone dial and black leather strap" loading="lazy">
+            <img class="scene" src="https://media.kolpusites.com/firness/firness-neve-automatic-ice-block.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </article>
+
+        <article class="item">
+          <h3>Serac Automatic</h3>
+          <p class="spec">40 mm, Black steel, grey stone dial</p>
+          <div class="row"><span class="price">€1,690</span><button class="add" type="button" aria-pressed="false">Add to bag</button></div>
+          <div class="media">
+            <img class="pack"  src="https://media.kolpusites.com/firness/firness-serac-automatic-white.webp" alt="FIRNESS Serac with a black steel case, grey stone dial and black strap" loading="lazy">
+            <img class="scene" src="https://media.kolpusites.com/firness/firness-serac-automatic-snowy-peaks.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </article>
+
+        <article class="item">
+          <h3>Moraine</h3>
+          <p class="spec">39 mm, White marble, black leather</p>
+          <div class="row"><span class="price">€2,150</span><button class="add" type="button" aria-pressed="false">Add to bag</button></div>
+          <div class="media">
+            <img class="pack"  src="https://media.kolpusites.com/firness/firness-moraine-white.webp" alt="FIRNESS Moraine with a white marble case and dial on a black croc leather strap" loading="lazy">
+            <img class="scene" src="https://media.kolpusites.com/firness/firness-moraine-marble-mountains.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </article>
+
+        <article class="item">
+          <h3>Polar Date</h3>
+          <p class="spec">39 mm, Steel, silver sunray dial</p>
+          <div class="row"><span class="price">€1,190</span><button class="add" type="button" aria-pressed="false">Add to bag</button></div>
+          <div class="media">
+            <img class="pack"  src="https://media.kolpusites.com/firness/firness-polar-date-white.webp" alt="FIRNESS Polar Date with a silver dial, blue seconds hand and steel bracelet" loading="lazy">
+            <img class="scene" src="https://media.kolpusites.com/firness/firness-polar-date-frozen-ice.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </article>
+
+        <article class="item">
+          <h3>Crevasse Date</h3>
+          <p class="spec">40 mm, Steel, ice-blue dial</p>
+          <div class="row"><span class="price">€1,390</span><button class="add" type="button" aria-pressed="false">Add to bag</button></div>
+          <div class="media">
+            <img class="pack"  src="https://media.kolpusites.com/firness/firness-crevasse-date-white.webp" alt="FIRNESS Crevasse Date with an ice-blue dial and grey fabric strap" loading="lazy">
+            <img class="scene" src="https://media.kolpusites.com/firness/firness-crevasse-date-ice-block.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </article>
+
+        <article class="item">
+          <h3>Glacier Day-Date</h3>
+          <p class="spec">36 mm, Steel, turquoise dial</p>
+          <div class="row"><span class="price">€980</span><button class="add" type="button" aria-pressed="false">Add to bag</button></div>
+          <div class="media">
+            <img class="pack"  src="https://media.kolpusites.com/firness/firness-glacier-day-date-white.webp" alt="FIRNESS Glacier Day-Date with a turquoise dial and steel bracelet" loading="lazy">
+            <img class="scene" src="https://media.kolpusites.com/firness/firness-glacier-day-date-ice-crystals.webp" alt="" aria-hidden="true" loading="lazy">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="mk">FIRNESS</span>
+    <span>Névé · 38 mm · steel and grey stone</span>
+    <a href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Back to the top</span></a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const DURS=[6.0417,6.0];
+  const SLOW={a:4.6,b:7.4,w:2.0};
+  const SCREENS=8;
+  const URLs=['https://media.kolpusites.com/firness/1_compressed.mp4','https://media.kolpusites.com/firness/2_compressed.mp4'];
+  const section=document.getElementById('film');
+  const stage=document.getElementById('stage');
+  const videos=[document.querySelector('.v1'),document.querySelector('.v2')];
+  const marks=[document.getElementById('top'),document.getElementById('fall'),document.getElementById('below')];
+  const chapters=document.querySelectorAll('.chapter');
+  const endsig=document.querySelector('.endsig');
+  const mLab=document.querySelector('.m-label');
+  const mVal=document.querySelector('.m-val');
+  const header=document.getElementById('siteHeader');
+
+  let p=0,cur=0,seg=0,lastY=window.scrollY;
+  let objURLs=[];
+  const clamp01=x=>Math.min(1,Math.max(0,x));
+
+  function warp(p){
+    const total=DURS[0]+DURS[1]-0.05;
+    const mid=(SLOW.b-SLOW.a)*SLOW.w;
+    const s=p*(SLOW.a+mid+(total-SLOW.b));
+    if(s<=SLOW.a)return s;
+    if(s<=SLOW.a+mid)return SLOW.a+(s-SLOW.a)/SLOW.w;
+    return SLOW.b+(s-SLOW.a-mid);
+  }
+
+  function loadClip(i){
+    fetch(URLs[i]).then(r=>{
+      if(!r.ok)throw 0;
+      return r.blob();
+    }).then(blob=>{
+      const url=URL.createObjectURL(blob);
+      objURLs.push(url);
+      videos[i].src=url;
+      prime(i);
+    }).catch(()=>{
+      if(!videos[i].src||videos[i].src.startsWith('blob:')){videos[i].src=URLs[i];}
+      prime(i);
+    });
+  }
+  function prime(i){
+    const v=videos[i];
+    const onReady=()=>{try{v.muted=true;v.play().then(()=>v.pause()).catch(()=>{});}catch(e){}};
+    if(v.readyState>=1)onReady();
+    else v.addEventListener('loadeddata',onReady,{once:true});
+  }
+
+  function sizeStage(){
+    const h=window.innerHeight;
+    stage.style.height=h+'px';
+    section.style.height=Math.round(h*SCREENS)+'px';
+    const travel=section.offsetHeight-h;
+    marks[1].style.top=Math.round(travel*0.12)+'px';
+    marks[2].style.top=Math.round(travel*0.60)+'px';
+    update();
+  }
+
+  function update(){
+    const rect=section.getBoundingClientRect();
+    const travel=rect.height-window.innerHeight;
+    p=clamp01((-rect.top)/travel);
+  }
+
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(!ticking){requestAnimationFrame(()=>{loopScroll();ticking=false;});ticking=true;}
+  },{passive:true});
+  function loopScroll(){
+    update();
+    const y=window.scrollY;
+    if(y<40){header.classList.remove('away');}
+    else if(y>lastY+4){header.classList.add('away');}
+    else if(y<lastY-4){header.classList.remove('away');}
+    lastY=y;
+  }
+
+  let raf;
+  function frame(){
+    const t=warp(p);
+    cur+=(t-cur)*0.2;
+    if(Math.abs(t-cur)<0.003)cur=t;
+    let start=0;seg=0;
+    while(seg<1&&cur>=start+DURS[seg]){start+=DURS[seg];seg++;}
+    for(let i=0;i<2;i++){
+      const v=videos[i];
+      if(!v||v.readyState<1||v.seeking)continue;
+      const target=i===seg?Math.min(DURS[i]-0.04,Math.max(0,cur-start)):(i<seg?DURS[i]-0.04:0);
+      const tol=i===seg?0.012:0.05;
+      if(Math.abs(v.currentTime-target)>tol)v.currentTime=target;
+    }
+    videos[0].classList.toggle('show',seg===0);
+    videos[1].classList.toggle('show',seg===1);
+    // chapters + meter
+    const c1=p<0.05;
+    chapters[0].classList.toggle('on',c1||t<0.6);
+    chapters[1].classList.toggle('on',t>=1.1&&t<3.6);
+    chapters[2].classList.toggle('on',t>=4.7&&t<6.0);
+    chapters[3].classList.toggle('on',t>=6.9&&t<9.3);
+    endsig.classList.toggle('on',t>=10.3);
+    // meter
+    let label,val;
+    if(t<5.45){label='Altitude';val=Math.round(2140*Math.pow(1-t/5.45,1.6));}
+    else if(t<6.04){label='Surface';val=0;}
+    else{label='Depth';val=Math.round(Math.min(1,(t-6.04)/(11.7-6.04))*18);}
+    mLab.textContent=label;
+    const str=val.toLocaleString('en-US')+' m';
+    if(mVal.textContent!==str)mVal.textContent=str;
+    raf=requestAnimationFrame(frame);
+  }
+
+  function startRaf(){if(!raf)raf=requestAnimationFrame(frame);}
+  function stopRaf(){cancelAnimationFrame(raf);raf=null;}
+  document.addEventListener('visibilitychange',()=>{document.hidden?stopRaf():startRaf();});
+
+  // entrance
+  if(document.documentElement.classList.contains('anim')){
+    Promise.race([document.fonts&&document.fonts.ready,new Promise(r=>setTimeout(r,500))])
+      .then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+      .then(()=>{document.documentElement.classList.add('play');});
+    setTimeout(()=>{document.documentElement.classList.remove('anim');document.documentElement.classList.remove('play');},1500);
+  }
+
+  // add to bag
+  document.querySelectorAll('.add').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.classList.toggle('in',!on);
+      btn.textContent=on?'Add to bag':'Added';
+    });
+  });
+
+  window.addEventListener('resize',sizeStage);
+  window.addEventListener('pagehide',()=>{objURLs.forEach(u=>URL.revokeObjectURL(u));objURLs=[];});
+
+  sizeStage();
+  loadClip(0);
+  setTimeout(()=>loadClip(1),300);
+  startRaf();
+})();
+</script>
+</body>
+</html>
