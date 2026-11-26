@@ -132,6 +132,102 @@ html{scroll-behavior:smooth}
   .shade{background:linear-gradient(0deg,rgba(10,12,15,0.82) 0%,rgba(10,12,15,0.25) 46%,rgba(10,12,15,0) 68%)}
 }
 @media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* SOLUTIONWATCH EDITORIAL SECTIONS */
+:root{--gold:#C4A478;--gold-dim:rgba(196,164,120,.45)}
+.sec{position:relative;padding:clamp(84px,11vw,150px) max(20px,6vw);background:var(--bg);color:var(--text)}
+.sec.alt{background:#101317;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.kick::before{content:"";width:34px;height:1px;background:var(--gold)}
+.sec h2{margin:18px 0 0;font-weight:300;font-size:clamp(30px,4.2vw,52px);line-height:1.04;letter-spacing:-0.01em;color:var(--white)}
+.sec .lede{margin:20px 0 0;max-width:640px;font-size:15px;line-height:1.7;color:var(--text-84)}
+
+/* 1 · HERITAGE */
+.heritage{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,90px);margin-top:clamp(44px,6vw,72px);align-items:start}
+.heritage .story p{margin:0 0 18px;font-size:15.5px;line-height:1.78;color:var(--text-84)}
+.heritage .story p strong{color:var(--white);font-weight:500}
+.heritage .story p:last-of-type::after{content:"  —";color:var(--gold)}
+.salt{font-size:15px;color:var(--text-74)}
+.brandplate{border-top:1px solid var(--line-dark);padding-top:22px;margin-top:24px}
+.brandplate .sig{font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:22px;letter-spacing:.02em;color:var(--white)}
+.brandplate .motto{margin:6px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-74)}
+.figfacts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark)}
+.figfig{background:var(--bg);padding:26px 24px}
+.figfig .n{font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:clamp(30px,3.4vw,44px);font-weight:400;color:var(--gold)}
+.figfig .l{margin-top:8px;font-size:12px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--text-74)}
+
+/* 2 · MOVEMENTS */
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,72px)}
+.mv{border:1px solid var(--line-dark);padding:30px 28px;background:linear-gradient(180deg,rgba(244,245,246,.02),rgba(244,245,246,0));transition:border-color .3s ease,transform .4s var(--ease-out)}
+.mv:hover{border-color:rgba(196,164,120,.5);transform:translateY(-3px)}
+.mv .cal{font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:13px;letter-spacing:.16em;color:var(--gold)}
+.mv h3{margin:14px 0 0;font-weight:500;font-size:21px}
+.mv .typ{margin:7px 0 0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-72)}
+.mv .d{margin:16px 0 0;font-size:14px;line-height:1.65;color:var(--text-84)}
+.mv .specs{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line-dark)}
+.mv .specs div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13px;color:var(--text-74)}
+.mv .specs div b{font-weight:500;color:var(--text-88);text-align:right}
+
+/* 3 · CRAFTSMANSHIP */
+.craft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,72px)}
+.cell{border:1px solid var(--line-dark);padding:34px 30px}
+.cell svg{color:var(--gold);opacity:.95}
+.cell h3{margin:22px 0 0;font-weight:500;font-size:18px}
+.cell p{margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--text-84)}
+
+/* 4 · MATERIALS */
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,72px)}
+.mat{border:1px solid var(--line-dark);padding:24px}
+.mat .sw{height:92px;margin-bottom:20px;border:1px solid var(--line-dark);border-radius:2px;background:#0C0E11}
+.tone{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,245,246,.72)}
+.mat h3{margin:0;font-weight:500;font-size:17px}
+.mat .use{margin:3px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mat p{margin:12px 0 0;font-size:13.5px;line-height:1.65;color:var(--text-84)}
+
+/* 5 · ARTISANS */
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,72px)}
+.person{border:1px solid var(--line-dark);padding:30px 26px;transition:transform .4s var(--ease-out),border-color .3s ease}
+.person:hover{border-color:rgba(196,164,120,.5);transform:translateY(-3px)}
+.av{width:72px;height:72px;border-radius:50%;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:24px;color:#14161A;background:linear-gradient(135deg,#E3D3B4,#B99B66)}
+.person h3{margin:0;font-weight:500;font-size:17px}
+.person .role{margin:5px 0 0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.person p{margin:12px 0 0;font-size:13.5px;line-height:1.65;color:var(--text-84)}
+
+/* 6 · TIMELINE */
+.timeline{margin-top:clamp(48px,7vw,88px);position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line-dark)}
+.tl{position:relative;padding-left:46px;padding-bottom:clamp(30px,4vw,46px)}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(196,164,120,.15)}
+.tl .yr{font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:20px;color:var(--gold)}
+.tl h3{margin:6px 0 0;font-weight:500;font-size:18px}
+.tl p{margin:8px 0 0;max-width:560px;font-size:14px;line-height:1.7;color:var(--text-84)}
+
+/* 7 · BOUTIQUES */
+.bouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,72px)}
+.bout{border:1px solid var(--line-dark);padding:32px 28px}
+.bout .city{font-family:'Arimo',Arial,'Helvetica Neue',sans-serif;font-size:22px;color:var(--white)}
+.bout .addr{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--text-84)}
+.bout .hours{margin:14px 0 0;font-size:13px;color:var(--text-72)}
+.bout .flag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-dark);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.appt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(44px,6vw,66px);padding:clamp(28px,4vw,46px);border:1px solid rgba(196,164,120,.4);background:linear-gradient(180deg,rgba(244,245,246,.03),rgba(244,245,246,0))}
+.appt .ah{margin:0;font-weight:400;font-size:clamp(20px,2.6vw,30px);color:var(--white)}
+.appt p{margin:12px 0 0;max-width:480px;font-size:14px;line-height:1.65;color:var(--text-84)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border:1px solid var(--gold);color:var(--gold);background:transparent;font:500 13px/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s ease,color .25s ease}
+.btn:hover{background:var(--gold);color:#0F1114}
+
+/* 8 · SUSTAINABILITY */
+.resp{border-top:1px solid var(--line-dark);background:linear-gradient(180deg,rgba(244,245,246,.02),rgba(244,245,246,0))}
+.resp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,60px)}
+.resp-card{border:1px solid var(--line-dark);padding:28px}
+.resp-card h3{margin:0;font-weight:500;font-size:16px}
+.resp-card p{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:var(--text-84)}
+.resp-note{margin-top:clamp(28px,4vw,40px);font-size:13px;line-height:1.6;color:var(--text-72)}
+
+/* EDITORIAL RESPONSIVE */
+@media (max-width:900px){.heritage{grid-template-columns:1fr;gap:40px}.moves,.craft,.mats,.people,.bouts,.resp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.moves,.craft,.mats,.people,.bouts,.resp-grid{grid-template-columns:1fr}.figfacts{grid-template-columns:1fr}.appt{flex-direction:column;align-items:flex-start}.btn{width:100%}}
 </style>
 </head>
 <body style="background:#0F1114;color:#F4F5F6">
@@ -260,6 +356,265 @@ html{scroll-behavior:smooth}
         </article>
 
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="heritage">
+    <div class="wrap">
+      <p class="kick">Our heritage</p>
+      <h2>A make of the high Jura.</h2>
+      <p class="lede">For close to six decades SolutionWatch has built its calibres in the village workshops above Lac de Joux, where the craft of the valley and the temper of the mountain meet in every case.</p>
+      <div class="heritage">
+        <div class="story">
+          <p><strong>Founded in 1965</strong>, the maison began not as a jeweller but as a service bench — a handful of watchmakers who repaired the expedition instruments and field chronometers that came down off the nearby peaks. To replace what they could no longer obtain, they started assembling their own movements, and found they could do it better. The first SolutionWatch, a plain steel three-hander with a grey dial, left the bench in 1968.</p>
+          <p>Every movement since has been <strong>finished by hand in the Jura tradition</strong> — bevelled bridges, straight-grained plates, Geneva stripes cut one pass at a time. Nothing is stamped, plugged or outsourced for cost. A watch stays on the master's bench until it runs to the maison's own standard of precision, regulated to five positions over five days.</p>
+          <p>That standard is what the falling-watch film above tries to say in a minute and a half. This page is the longer version.</p>
+        </div>
+        <div>
+          <dl class="figfacts">
+            <div class="figfig"><dd class="n">1965</dd><dt class="l">Founded, Le Sentier</dt></div>
+            <div class="figfig"><dd class="n">≈ 12,000</dd><dt class="l">Calibres built a year</dt></div>
+            <div class="figfig"><dd class="n">1</dd><dt class="l">Case-finished by hand</dt></div>
+            <div class="figfig"><dd class="n">5-pos</dd><dt class="l">Regulation, five days</dt></div>
+          </dl>
+          <p class="salt" style="margin-top:18px">A made-to-measure timepiece is made once, never twice. When a piece leaves the valley, the bench that built it keeps the record — and the keys to its service, for life.</p>
+          <div class="brandplate">
+            <p class="sig">SolutionWatch, manufacture</p>
+            <p class="motto">L’heure des glaciers · est. Le Sentier 1965</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="movements">
+    <div class="wrap">
+      <p class="kick">The calibres</p>
+      <h2>Precision, assembled in-house.</h2>
+      <p class="lede">Three in-house movements carry the collection. Each is assembled at the Le Sentier atelier and returns there for service, regardless of how long a watch has been away.</p>
+      <div class="moves">
+        <article class="mv">
+          <p class="cal">Calibre SW-013</p>
+          <h3>Automatic</h3>
+          <p class="typ">Sell-winding · 38 hours</p>
+          <p class="d">Our entry movement, built to a granite simplicity — a self-winding three-hander with a hacking seconds and a case-thin profile that disappears on the wrist.</p>
+          <div class="specs">
+            <div><span>Frequency</span><b>28,800 vph</b></div>
+            <div><span>Power reserve</span><b>38 hours</b></div>
+            <div><span>Jewels</span><b>25</b></div>
+            <div><span>Certification</span><b>Maison standard</b></div>
+          </div>
+        </article>
+        <article class="mv">
+          <p class="cal">Calibre SW-018</p>
+          <h3>Manual</h3>
+          <p class="typ">Hand-wound · 65 hours</p>
+          <p class="d">The connoisseur’s movement. Hand-wound, engraved by hand, and built around a large single barrel that holds sixty-five hours, so it runs through a long weekend unloved.</p>
+          <div class="specs">
+            <div><span>Frequency</span><b>21,600 vph</b></div>
+            <div><span>Power reserve</span><b>65 hours</b></div>
+            <div><span>Jewels</span><b>21</b></div>
+            <div><span>Certification</span><b>Maison standard</b></div>
+          </div>
+        </article>
+        <article class="mv">
+          <p class="cal">Calibre SW-023</p>
+          <h3>Chronometer</h3>
+          <p class="typ">Chronometer certified · COSC</p>
+          <p class="d">The flagship — a chronometer-certified automatic with a silicon escape wheel, tested to −4/+6 seconds a day across fifteen days, and reserved for the collection’s finest pieces.</p>
+          <div class="specs">
+            <div><span>Frequency</span><b>28,800 vph</b></div>
+            <div><span>Power reserve</span><b>70 hours</b></div>
+            <div><span>Jewels</span><b>28</b></div>
+            <div><span>Certification</span><b>COSC</b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="craftsmanship">
+    <div class="wrap">
+      <p class="kick">The atelier</p>
+      <h2>Made by hand, in the valley.</h2>
+      <p class="lede">Five trades under one roof — the atelier is small by design. Each craft is taught in-house, and each is signed by the artisan who performed it.</p>
+      <div class="craft">
+        <div class="cell">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7"/></svg>
+          <h3>Rotor engraving</h3>
+          <p>Every automatic rotor is engraved with its movement number by hand, a flourish that has no purpose and every purpose — proof the piece passed through human hands.</p>
+        </div>
+        <div class="cell">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 7h18M3 17h18M7 3v18M17 3v18"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <h3>Guilloché dials</h3>
+          <p>The Clous de Paris grid on our silver and ice dials is cut on a rose engine by a single guillocheur — a pattern too fine for the machine to fake, and impossible to reproduce twice.</p>
+        </div>
+        <div class="cell">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c2 4 7 6.5 7 12a7 7 0 0 1-14 0c0-5.5 5-8 7-12z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg>
+          <h3>Grand feu enamelling</h3>
+          <p>For the turquoise and ice-blue dials we use traditional grand feu enamel, fired repeatedly at 800 °C. Each firing can crack the first and only dial; the artisan keeps the one that survives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="materials">
+    <div class="wrap">
+      <p class="kick">Materials</p>
+      <h2>Steel, gold and the cold.</h2>
+      <p class="lede">Every material is chosen for what it does at altitude — hard, light, honest in the cold. Nothing decorative, nothing that cannot take the trip.</p>
+      <div class="mats">
+        <article class="mat">
+          <div class="sw"><span class="tone" style="background:linear-gradient(135deg,#9aa0a6 48%,#6c7178)">316L</span></div>
+          <h3>316L steel</h3>
+          <p class="use">Cases &amp; bracelets</p>
+          <p>Surgical-grade, brushed and mirror-finished by hand, and cold-friendly to −40 °C — the alloy our cases are built on.</p>
+        </article>
+        <article class="mat">
+          <div class="sw"><span class="tone" style="background:linear-gradient(135deg,#caa252 30%,#8a6a24 100%)">18k</span></div>
+          <h3>18k gold</h3>
+          <p class="use">Bezels &amp; accents</p>
+          <p>Rolled 18-karat gold for bezel and crown accents, hallmarked in the maison and reserved for the special pieces.</p>
+        </article>
+        <article class="mat">
+          <div class="sw"><span class="tone" style="background:linear-gradient(135deg,#1a1d20 55%,#050607)">Alligator</span></div>
+          <h3>Alligator leather</h3>
+          <p class="use">Straps</p>
+          <p>Full-grain, hand-stitched and padded, tanned for the wearer who keeps the same watch for decades.</p>
+        </article>
+        <article class="mat">
+          <div class="sw"><span class="tone" style="background:linear-gradient(135deg,#aeb3b9 40%,#3c4147 95%)">Ti-5</span></div>
+          <h3>Grade 5 titanium</h3>
+          <p class="use">Sport cases</p>
+          <p>Forty percent lighter than steel and skinned in a blue-grey anodised finish, for the pieces that go where the others will not.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="artisans">
+    <div class="wrap">
+      <p class="kick">Our people</p>
+      <h2>The master watchmakers.</h2>
+      <p class="lede">Forty-two artisans at the Le Sentier bench. A few of the few, and the initials you will find — discreetly — on the caseback of your watch.</p>
+      <div class="people">
+        <article class="person">
+          <div class="av" aria-hidden="true">MK</div>
+          <h3>Mathieu Keller</h3>
+          <p class="role">Master watchmaker · 34 yrs</p>
+          <p>At the bench since 1988. Regulates the chronometer calibre and signs every SW-023 that leaves the atelier.</p>
+        </article>
+        <article class="person">
+          <div class="av" aria-hidden="true">ED</div>
+          <h3>Élise Durand</h3>
+          <p class="role">Head of dials · 21 yrs</p>
+          <p>Guillocheur and enamelist; no dial reaches a case until it has passed twice under her glass.</p>
+        </article>
+        <article class="person">
+          <div class="av" aria-hidden="true">JS</div>
+          <h3>Jan Suter</h3>
+          <p class="role">Case finisher · 27 yrs</p>
+          <p>Hand-polishes every case edge to the mirror line. Works slowly on purpose; has never let an edge go uncut.</p>
+        </article>
+        <article class="person">
+          <div class="av" aria-hidden="true">AL</div>
+          <h3>Anna Lindqvist</h3>
+          <p class="role">Technical Director · 18 yrs</p>
+          <p>Led the SW-023 chronometer programme and holds the maison’s precision records. Cold-tests everything.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="timeline">
+    <div class="wrap">
+      <p class="kick">A short history</p>
+      <h2>Six decades on the ridge.</h2>
+      <div class="timeline">
+        <div class="tl">
+          <span class="yr">1965</span>
+          <h3>The atelier is founded</h3>
+          <p>Three watchmakers open a repair bench above Lac de Joux, servicing expedition chronometers for the climbing clubs.</p>
+        </div>
+        <div class="tl">
+          <span class="yr">1968</span>
+          <h3>The first SolutionWatch</h3>
+          <p>The maison’s first movement is completed and cased — a steel three-hander with a grey dial, the line’s quiet ancestor.</p>
+        </div>
+        <div class="tl">
+          <span class="yr">1985</span>
+          <h3>The glacier test</h3>
+          <p>A prototype is left frozen overnight in the crevasses of the Aletsch. It survives, keeps time, and becomes the maison claim.</p>
+        </div>
+        <div class="tl">
+          <span class="yr">2009</span>
+          <h3>Grand feu colour</h3>
+          <p>The dial atelier masters grand feu enamelling, and the ice-blue and turquoise dials of the modern collection are born.</p>
+        </div>
+        <div class="tl">
+          <span class="yr">2021</span>
+          <h3>The SW-023 chronometer</h3>
+          <p>The flagship in-house chronometer is certified by the COSC, completing the three-calibre manufacture you see today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="boutiques">
+    <div class="wrap">
+      <p class="kick">Visit</p>
+      <h2>The boutiques.</h2>
+      <p class="lede">Three doors, and one private salon at the atelier itself. Every piece shown here is held in the leather winder, not under glass.</p>
+      <div class="bouts">
+        <article class="bout">
+          <p class="city">Geneva</p>
+          <p class="addr">Rue du Rhône, Geneva</p>
+          <p class="hours">Mon–Sat · 10:00 – 19:00</p>
+          <span class="flag">Flagship</span>
+        </article>
+        <article class="bout">
+          <p class="city">Zurich</p>
+          <p class="addr">Bahnhofstrasse, Zurich</p>
+          <p class="hours">Mon–Sat · 10:00 – 19:00</p>
+          <span class="flag">Maison</span>
+        </article>
+        <article class="bout">
+          <p class="city">Le Sentier</p>
+          <p class="addr">The atelier, Jura Valley</p>
+          <p class="hours">By appointment only</p>
+          <span class="flag">Private salon</span>
+        </article>
+      </div>
+      <div class="appt">
+        <div>
+          <h3 class="ah">A private appointment.</h3>
+          <p>See the calibres assembled, hold a piece before it is cased, and order a dial to your own standard. Appointments are limited to a handful each week.</p>
+        </div>
+        <a class="btn" href="#line">Request an appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec resp" id="sustainability">
+    <div class="wrap">
+      <p class="kick">Responsible</p>
+      <h2>Built to be kept, not replaced.</h2>
+      <p class="lede">The most sustainable watch is the one that never needs replacing. That is the first line of the maison’s responsibility — and it shapes everything else.</p>
+      <div class="resp-grid">
+        <div class="resp-card">
+          <h3>Serviced for life</h3>
+          <p>Every calibre returns to Le Sentier for service, at cost, for as long as it runs. A 1970 piece sits beside a new one on the same bench.</p>
+        </div>
+        <div class="resp-card">
+          <h3>Traceable materials</h3>
+          <p>Steel and gold are traceable to certified suppliers; alligator leather comes from regulated, fully tanned stock.</p>
+        </div>
+        <div class="resp-card">
+          <h3>Quartz-free movement</h3>
+          <p>In-house mechanical calibres — no batteries to dispose of, no planned obsolescence, a value that holds for a lifetime.</p>
+        </div>
+      </div>
+      <p class="resp-note">Renewed repairs, not new purchases, carry the manufacture. The workspace runs on hydroelectric power from the valley’s own rivers — the same cold that keeps time here.</p>
     </div>
   </section>
 
